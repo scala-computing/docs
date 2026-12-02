@@ -27,6 +27,20 @@
                 ]
               },
               {
+                "group": "Results",
+                "pages": [
+                  "v0.1.3847/results/index",
+                  "v0.1.3847/results/download-files",
+                  "v0.1.3847/results/computed-results",
+                  "v0.1.3847/results/summary",
+                  "v0.1.3847/results/time-series",
+                  "v0.1.3847/results/heat-maps",
+                  "v0.1.3847/results/top-ports",
+                  "v0.1.3847/results/compare",
+                  "v0.1.3847/results/chart-catalog"
+                ]
+              },
+              {
                 "group": "API Reference",
                 "pages": [
                   "v0.1.3847/api-reference/index",
@@ -148,7 +162,8 @@
               {
                 "group": "Examples",
                 "pages": [
-                  "v0.1.3847/examples/run-simulation"
+                  "v0.1.3847/examples/run-simulation",
+                  "v0.1.3847/examples/analyze-results"
                 ]
               },
               {
