@@ -53,6 +53,7 @@
                       "v0.1.3847/models/scala-switch/index",
                       "v0.1.3847/models/scala-switch/packet-handling",
                       "v0.1.3847/models/scala-switch/shared-buffer",
+                      "v0.1.3847/models/scala-switch/packet-trimming",
                       "v0.1.3847/models/scala-switch/configuration"
                     ]
                   },
@@ -91,10 +92,20 @@
                     ]
                   },
                   {
+                    "group": "Scala NIC PCIe",
+                    "pages": [
+                      "v0.1.3847/models/scala-nic-pcie/index",
+                      "v0.1.3847/models/scala-nic-pcie/buffers-and-pfc",
+                      "v0.1.3847/models/scala-nic-pcie/pcie",
+                      "v0.1.3847/models/scala-nic-pcie/configuration"
+                    ]
+                  },
+                  {
                     "group": "Chakra Workload",
                     "pages": [
                       "v0.1.3847/models/chakra-workload/index",
                       "v0.1.3847/models/chakra-workload/workload-execution",
+                      "v0.1.3847/models/chakra-workload/scale-up-fabrics",
                       "v0.1.3847/models/chakra-workload/records",
                       "v0.1.3847/models/chakra-workload/configuration"
                     ]
@@ -113,6 +124,14 @@
                       "v0.1.3847/models/scala-traffic-generator/index",
                       "v0.1.3847/models/scala-traffic-generator/traffic-generation",
                       "v0.1.3847/models/scala-traffic-generator/configuration"
+                    ]
+                  },
+                  {
+                    "group": "Scala UDP Echo Application",
+                    "pages": [
+                      "v0.1.3847/models/scala-udp-echo-application/index",
+                      "v0.1.3847/models/scala-udp-echo-application/traffic-generation",
+                      "v0.1.3847/models/scala-udp-echo-application/configuration"
                     ]
                   }
                 ]
