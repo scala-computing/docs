@@ -47,7 +47,7 @@ The example shows three of the twelve `nd-stats` columns.
 
 | Field | Meaning |
 |---|---|
-| `groups` | Zero or more series groups. The next section says which groups each metric returns. An empty array means no rows matched the request's `tier` and filters. When `totalRowsProcessed` is `0` too, the run has no data for the metric. |
+| `groups` | Zero or more series groups. The next section says which groups each metric returns. When the run has rows for the metric but none matches the request's `tier` and filters, `scala-switch-agg-buff-stats` returns an empty array, and the other metrics return one group with an empty `times` array and empty columns. A `totalRowsProcessed` of `0` means the run has no data for the metric. |
 | `sourceFiles` | The record files listed for the metric, sorted. Each entry is the file's `name` from the [file listing](./download-files.md). |
 | `totalRowsProcessed` | The rows read from those files, counted before `tier` and the filters apply. |
 
@@ -222,7 +222,7 @@ The [UET transport statistics](../models/scala-uet-nic/records.md#uet-transport-
 | `intervalNumSendsRcvdSum` | `ivl_num_sends_recvd` | packets |
 | `intervalNumCnpSentSum` | `ivl_num_cnp_sent` | packets |
 | `intervalNumCnpRcvdSum` | `ivl_num_cnp_recvd` | packets |
-| `intervalOutOfOrderSum` | `ivl_num_seq_out_of_order` | packets |
+| `intervalOutOfOrderSum` | `ivl_num_seq_out_of_order` | gaps |
 | `intervalNumDuplicateSum` | `ivl_num_duplicate` | packets |
 | `intervalNumWqeCreatedSum` | `ivl_num_wqe_created` | work queue entries |
 | `intervalNumWqeCompletedSum` | `ivl_num_wqe_completed` | work queue entries |
@@ -238,6 +238,8 @@ The [UET transport statistics](../models/scala-uet-nic/records.md#uet-transport-
 | `intervalRttUsecMin`, `intervalRttUsecMean`, `intervalRttUsecMax` | `ivl_min_calc_rtt_usec`, `ivl_avg_calc_rtt_usec`, `ivl_max_calc_rtt_usec` | µs |
 
 The five `intervalNumRxDrops…Sum` columns and `intervalNumTxPayloadDiscardsSum` appear only for runs whose NICs recorded them; runs from older simulator versions don't have them. Read a missing column as not recorded, not as `0`.
+
+`intervalOutOfOrderSum` counts gaps, not packets: one for each NAK the receiving NIC sent ([Records the transport writes](../models/scala-roce-nic/transport.md#records-the-transport-writes)). The packets the NIC discarded behind a gap are in `intervalNumRxDropsAfterNakSum`.
 
 The RoCE NIC records no total of received packets, so the platform adds one: `intervalNumPktsRcvdSum`. The [RoCE transport statistics](../simulation-output-files.md#roce-transport-statistics-roce-transport-stats) section describes each source column.
 

@@ -407,7 +407,7 @@ A band chart draws the `Min`, `Mean` and `Max` columns of one measure, combined 
 
 ### Out-of-order arrivals (`T12U`, `T12R`)
 
-- **Shows:** out-of-order arrivals per interval: events for UET (`T12U`), packets for RoCE (`T12R`). The two transports count differently, so they're separate charts.
+- **Shows:** out-of-order arrivals per interval. For UET (`T12U`), each is a data packet received ahead of the next expected sequence number. For RoCE (`T12R`), each is a gap: one for each NAK the receiving NIC sent, although the chart's title and unit say packets. The two transports count differently, so they're separate charts.
 - **Reads:** `intervalOutOfOrderSum` of the run's transport.
 - **Empty when:** nothing arrived out of order.
 - **Export columns:** Elapsed time (s), Out-of-order events or packets.
