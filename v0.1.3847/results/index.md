@@ -43,8 +43,8 @@ Download links last 15 minutes. Request the endpoint again for a fresh one.
 
 ## When results are ready
 
-- **While a simulation runs**, its record files appear as the simulator writes them. Computed results cover the files written so far.
-- **After it ends**, files can still arrive for a while.
+- **While a simulation runs**, it has no record files yet. The platform copies the files the simulator wrote after the simulator finishes, and the status can still read `running` while it does. One exception: on the optimized execution path, when copying the files fails, the platform runs the simulation again, and the files the failed attempt copied stay listed while the new attempt runs.
+- **After it ends**, files can still arrive for a while. Computed results cover the files listed so far.
 - **60 minutes after it ends** with status `completed`, `failed` or `terminated`, its results are settled. A summary or time series for a metric with no data then returns an empty result instead of `404`.
 
 [When results are available](./computed-results.md#when-results-are-available) gives the details.
