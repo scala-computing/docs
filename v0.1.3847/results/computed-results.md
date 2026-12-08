@@ -239,7 +239,7 @@ Here `uldl` was ignored, because a summary applies `tier` only. Check this heade
 
 ## When results are available
 
-You can request computed results while a simulation runs. The result covers the record files written so far, and later requests can return a different result as more files arrive.
+You can request computed results before a simulation's results are settled. The result covers the record files listed so far, and later requests can return a different result as more files arrive. Record files are listed only after the simulator finishes. When the platform runs a simulation again, the files an earlier attempt copied stay listed through the next attempt, and they stay with a simulation that ends `failed` after its last attempt ([When results are ready](./index.md#when-results-are-ready)).
 
 A simulation's results are settled when two things are true:
 
