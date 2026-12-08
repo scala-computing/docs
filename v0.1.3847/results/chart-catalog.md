@@ -308,10 +308,10 @@ The Transport tab follows the transports the simulation's configuration turns st
 | Bytes in flight | `T5` | Band | `metric=uet-transport-stats&mode=timeSeries` | | bytes |
 | Receiver congestion penalty | `T6` | Band | `metric=uet-transport-stats&mode=timeSeries` | | 1/128 |
 | Per-hop queue delay | `T8` | Band | `metric=uet-transport-stats&mode=timeSeries` | | µs |
-| Packet retransmissions (RTX) | `T10` | Lollipop | `metric=uet-transport-stats&mode=timeSeries` | `metric=roce-transport-stats&mode=timeSeries` | packets |
+| Packet retransmissions (RTX) | `T10` | Lollipop | `metric=uet-transport-stats&mode=timeSeries` | `metric=roce-transport-stats&mode=timeSeries` | packets (UET), episodes (RoCE) |
 | ECN echoes | `T11` | Lollipop | `metric=uet-transport-stats&mode=timeSeries` | | packets |
 | UET out-of-order events | `T12U` | Lollipop | `metric=uet-transport-stats&mode=timeSeries` | | events |
-| RoCE out-of-order packets | `T12R` | Lollipop | | `metric=roce-transport-stats&mode=timeSeries` | packets |
+| RoCE out-of-order packets | `T12R` | Lollipop | | `metric=roce-transport-stats&mode=timeSeries` | gaps |
 | UET negative acknowledgments | `T14U` | Lollipop | `metric=uet-transport-stats&mode=timeSeries` | | packets |
 | RoCE negative acknowledgments | `T14R` | Lollipop | | `metric=roce-transport-stats&mode=timeSeries` | packets |
 | Retransmission timeouts (RTO) | `T15` | Lollipop | `metric=uet-transport-stats&mode=timeSeries` | `metric=roce-transport-stats&mode=timeSeries` | events |
@@ -393,7 +393,7 @@ A band chart draws the `Min`, `Mean` and `Max` columns of one measure, combined 
 
 ### Packet retransmissions (RTX) (`T10`)
 
-- **Shows:** retransmitted packets per interval, over every NIC.
+- **Shows:** retransmissions per interval, over every NIC. For UET, each is a retransmitted packet. For RoCE, each is a retransmission episode: one for each NAK the sending NIC received and for each transport timer expiry, and each episode resends the whole window from the PSN it rewinds to. The chart's unit, and the unit of its exported column, say packets for both.
 - **Reads:** `intervalNumRtxSum`.
 - **Empty when:** no packet was retransmitted.
 - **Export columns:** Elapsed time (s), Retransmissions.
@@ -407,10 +407,10 @@ A band chart draws the `Min`, `Mean` and `Max` columns of one measure, combined 
 
 ### Out-of-order arrivals (`T12U`, `T12R`)
 
-- **Shows:** out-of-order arrivals per interval: events for UET (`T12U`), packets for RoCE (`T12R`). The two transports count differently, so they're separate charts.
+- **Shows:** out-of-order arrivals per interval. For UET (`T12U`), each is a data packet received ahead of the next expected sequence number. For RoCE (`T12R`), each is a gap: one for each NAK the receiving NIC sent, although the chart's title, series label, unit, exported column and empty-state headline say packets. The two transports count differently, so they're separate charts.
 - **Reads:** `intervalOutOfOrderSum` of the run's transport.
 - **Empty when:** nothing arrived out of order.
-- **Export columns:** Elapsed time (s), Out-of-order events or packets.
+- **Export columns:** Elapsed time (s), and the count: Out-of-order events for UET, and Out-of-order packets for RoCE, which holds the gap count.
 
 ### Negative acknowledgments (`T14U`, `T14R`)
 
